@@ -1,76 +1,46 @@
-# Supriya M — Job Portfolio + Resume Download Tracking
+# Supriya M — Software Engineering & AI/ML Portfolio
 
-This version adds a recruiter-friendly Resume section and a server-side resume download endpoint.
+A responsive, recruiter-focused portfolio built with plain HTML, CSS and JavaScript. The visual direction is intentionally clean and light, with blue accents, large typography, accessible navigation and real product screenshots. Portfolio content and the bundled résumé are aligned to the latest Software Engineer / Python / REST API résumé.
 
-## IMPORTANT: keep your existing frame assets
+## Run locally
 
-Your original cinematic animation depends on your existing:
+You can open `index.html` directly, or serve the folder locally:
 
-frames/
-├── main/
-├── eyes/
-└── storm.jpg
-
-The code in this package keeps the existing frame-loading engine. Copy the files from this package
-into your existing project that already contains the `frames` folder. Do NOT delete the frames folder.
-
-## New files
-
-- `public/Supriya_M_Resume.pdf` — latest uploaded resume
-- `api/resume-download.js` — Vercel serverless endpoint
-- `.env.example` — environment-variable template
-- `vercel.json` — Vercel function configuration
-
-## Resume download flow
-
-Visitor clicks DOWNLOAD RESUME
-→ `/api/resume-download`
-→ server sends a Resend notification email
-→ server returns the PDF
-
-If the email service is temporarily unavailable, the resume still downloads.
-
-## Configure Resend
-
-Create a Resend API key with **Sending access**. Resend documents that Sending access is limited to sending email, unlike Full access.
-
-Add these environment variables in Vercel:
-
-RESEND_API_KEY=re_...
-NOTIFICATION_EMAIL=supriyachola123@gmail.com
-FROM_EMAIL=your-verified-sender@yourdomain.com
-
-Do not put the real API key in `index.html`, `main.js`, or any client-side JavaScript.
-
-After adding/changing Vercel environment variables, redeploy the project.
-
-For production, use a sender address from a domain verified in Resend. Keep the API key private.
-
-## Local testing
-
-Run the project through Vercel's local development environment rather than opening `index.html` with `file://`, because `/api/resume-download` is a server endpoint.
-
-
-## Visual updates in this version
-
-- The portfolio continues to load the cinematic frame sequence from `frames/main/*.jpg` and `frames/eyes/*.jpg`.
-- The project links are intentionally bright blue so GitHub/live-demo links are visibly clickable.
-- A portrait slot is placed directly below “Supriya M” in the Profile section. Put your own photo at `assets/supriya.jpg`.
-
-### About the frames folder
-The original frame images were not included in the code ZIP available to me, so I cannot recreate or invent those image assets. Keep/copy your existing `frames` folder beside `index.html` when using this package:
-
-```text
-project/
-├── frames/
-│   ├── main/
-│   ├── eyes/
-│   └── storm.jpg
-├── assets/
-│   └── supriya.jpg
-├── index.html
-├── main.js
-├── style.css
-└── api/
-    └── resume-download.js
+```bash
+python -m http.server 8000
 ```
+
+Then open `http://localhost:8000`.
+
+## Deploy to Netlify
+
+1. Extract this folder.
+2. Drag the `portfolio-main` folder into Netlify Drop, or connect the GitHub repository.
+3. Set the publish directory to the project root (the folder containing `index.html`).
+4. No build command is required.
+
+The site is static. The résumé is served from `Supriya_M_Resume.pdf`.
+
+## Main files
+
+- `index.html` — page content, project links and metadata.
+- `style.css` — responsive visual design and layout.
+- `main.js` — mobile navigation, scroll reveals, screenshot lightbox and small hero text rotation.
+- `assets/supriya.webp` — optimized profile portrait.
+- `assets/projects/` — optimized WebP screenshots from Nyvra, Voxmate and Affinity+.
+- `Supriya_M_Resume.pdf` — résumé PDF.
+
+## Editing project content
+
+Search in `index.html` for the project IDs `nyvra`, `voxmate`, `upwork-copilot` and `affinity`. Update descriptions, stack tags, screenshots and external links there. Keep quantitative claims aligned with the underlying project evaluation and résumé.
+
+## Privacy and security
+
+- GPS coordinates and visible account identifiers have been blurred in selected screenshots before inclusion.
+- Do not add API keys, `.env` files, access tokens, private user data or credentials to this public portfolio.
+- The Upwork API Copilot is described as a documentation-Q&A MVP; it is not presented as a live Upwork API execution client.
+- The Nyvra safety score and model output are project outputs, not guarantees of personal safety. Avoid presenting the application as a replacement for emergency services.
+
+## Notes
+
+The original cinematic frame assets are retained in `frames/` as a backup, but the redesigned site no longer loads them. They can be removed if you want a smaller deployment bundle.
